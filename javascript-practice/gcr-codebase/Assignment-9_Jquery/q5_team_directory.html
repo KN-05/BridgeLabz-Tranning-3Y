@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q5 Team Members Directory</title>
+<style>*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#f4f6fb;color:#222}
+header,main,section,footer{margin-bottom:16px}h1{color:#2b4a9b}button{padding:8px 14px;margin:4px 4px 4px 0;border:0;border-radius:6px;background:#2b4a9b;color:#fff;cursor:pointer}
+button:hover{background:#1e3573}input{padding:8px;border:2px solid #ccc;border-radius:6px}ul{list-style:none;padding:0}
+.card{background:#fff;padding:14px;margin:8px 0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.dept{background:#fff;padding:12px;margin:12px 0;border-radius:8px}.dept header{display:flex;justify-content:space-between;align-items:center}.dept-title{cursor:pointer;margin:0}.person{padding:8px;border-radius:6px;cursor:pointer}.manager{font-weight:bold}.contact{display:none;font-size:.85rem;color:#555;padding:0 8px 6px}.hl{background:#ffe08a}.sib{background:#b7e4c7}</style>
+</head>
+<body>
+<header><h1>Team Directory</h1><button id="randomBtn">Select Random Employee</button></header>
+<main>
+<section class="dept"><header><h3 class="dept-title">Engineering</h3><button class="toggle-team">Collapse</button></header>
+<ul class="members">
+<li class="person manager" data-id="m1">Aarav Mehta (Manager)</li><li class="contact">aarav@company.com</li>
+<li class="person employee" data-manager="m1">Riya Sharma</li><li class="contact">riya@company.com | Ext. 818</li>
+<li class="person employee" data-manager="m1">Kabir Singh</li><li class="contact">kabir@company.com | Ext. 647</li>
+<li class="person employee" data-manager="m1">Neha Verma</li><li class="contact">neha@company.com | Ext. 211</li>
+</ul></section>
+<section class="dept"><header><h3 class="dept-title">Marketing</h3><button class="toggle-team">Collapse</button></header>
+<ul class="members">
+<li class="person manager" data-id="m2">Sana Khan (Manager)</li><li class="contact">sana@company.com</li>
+<li class="person employee" data-manager="m2">Rohan Das</li><li class="contact">rohan@company.com | Ext. 331</li>
+<li class="person employee" data-manager="m2">Ishita Roy</li><li class="contact">ishita@company.com | Ext. 113</li>
+<li class="person employee" data-manager="m2">Arjun Nair</li><li class="contact">arjun@company.com | Ext. 256</li>
+</ul></section>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q5_team_directory.js"></script>
+</body>
+</html>

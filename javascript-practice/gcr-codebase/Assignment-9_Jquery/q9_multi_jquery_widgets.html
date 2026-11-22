@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q9 Multi-jQuery Widgets</title>
+<style>*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#f4f6fb;color:#222}
+header,main,section,footer{margin-bottom:16px}h1{color:#2b4a9b}button{padding:8px 14px;margin:4px 4px 4px 0;border:0;border-radius:6px;background:#2b4a9b;color:#fff;cursor:pointer}
+button:hover{background:#1e3573}input{padding:8px;border:2px solid #ccc;border-radius:6px}ul{list-style:none;padding:0}
+.card{background:#fff;padding:14px;margin:8px 0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.widget{border:2px solid transparent}.widget.active{border-color:#2b4a9b;background:#e3ecff}.slide{display:none;padding:30px;text-align:center;background:#2a9d8f;color:#fff;border-radius:8px;font-size:1.3rem}#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5)}#modal .box{background:#fff;width:300px;margin:15% auto;padding:20px;border-radius:8px}.tip{position:absolute;background:#222;color:#fff;padding:4px 8px;border-radius:4px;font-size:.8rem;z-index:10}</style>
+</head>
+<body>
+<header><h1>Dashboard</h1><p>jQuery 1.12.4 (<code>$j1</code>) + jQuery 3.7.1 (<code>$j2</code>)</p></header>
+<main>
+<section class="card widget" id="w1"><h3>Carousel (v1)</h3>
+<div id="carousel"><div class="slide">Slide 1: New Arrivals</div><div class="slide">Slide 2: Top Deals</div><div class="slide">Slide 3: Trending</div></div></section>
+<section class="card widget" id="w2"><h3>Notifications (v2)</h3><button id="openModal" class="tooltip-target" data-tip="Opens notification popup">Show Notification</button></section>
+<section class="card widget" id="w3"><h3>Settings</h3><button class="tooltip-target" data-tip="Change your preferences">Preferences</button> <button class="tooltip-target" data-tip="Log out safely">Logout</button></section>
+</main>
+<div id="modal"><div class="box"><h3>Notification</h3><p>You have 3 new messages!</p><button id="closeModal">Close</button></div></div>
+<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+<script>var $j1 = jQuery.noConflict(true); // jQuery 1.12.4 -> $j1</script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>var $j2 = jQuery.noConflict(true); // jQuery 3.7.1 -> $j2</script>
+<script src="q9_multi_jquery_widgets.js"></script>
+</body>
+</html>

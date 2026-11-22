@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q2 Product Highlight</title>
+<style>*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#f4f6fb;color:#222}
+header,main,section,footer{margin-bottom:16px}h1{color:#2b4a9b}button{padding:8px 14px;margin:4px 4px 4px 0;border:0;border-radius:6px;background:#2b4a9b;color:#fff;cursor:pointer}
+button:hover{background:#1e3573}input{padding:8px;border:2px solid #ccc;border-radius:6px}ul{list-style:none;padding:0}
+.card{background:#fff;padding:14px;margin:8px 0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.product{cursor:pointer;transition:.2s}.product.highlight{background:#fff3b0}.product[data-discount]{border-left:6px solid #e63946}.badge{color:#e63946;font-weight:bold}.details{display:none;color:#555;font-style:italic}.fav{cursor:pointer;font-size:1.4rem;color:#999}.fav.selected{color:red}</style>
+</head>
+<body>
+<header><h1>Our Products</h1></header>
+<main><ul id="productList">
+<li class="product card" data-stock="5">
+  <h3>Laptop <span class="fav" title="Favorite">♡</span></h3><p>Price: ₹55,000</p>
+  <div class="details">8GB RAM, 512GB SSD</div></li>
+<li class="product card" data-stock="12" data-discount="20%">
+  <h3>Headphones <span class="fav" title="Favorite">♡</span></h3><p>Price: ₹2,500</p><p class="badge">Discount 20%</p>
+  <div class="details">Bluetooth, 20h battery</div></li>
+<li class="product card" data-stock="0" data-discount="15%">
+  <h3>Smart Watch <span class="fav" title="Favorite">♡</span></h3><p>Price: ₹4,999</p><p class="badge">Discount 15%</p>
+  <div class="details">Heart-rate, GPS</div></li>
+<li class="product card" data-stock="7">
+  <h3>Keyboard <span class="fav" title="Favorite">♡</span></h3><p>Price: ₹1,800</p>
+  <div class="details">Mechanical, RGB</div></li>
+<li class="product card" data-stock="3" data-discount="10%">
+  <h3>Backpack <span class="fav" title="Favorite">♡</span></h3><p>Price: ₹1,200</p><p class="badge">Discount 10%</p>
+  <div class="details">Waterproof, 30L</div></li>
+</ul></main>
+<footer><small>Red border = discounted product.</small></footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q2_product_highlight.js"></script>
+</body>
+</html>

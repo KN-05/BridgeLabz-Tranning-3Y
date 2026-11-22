@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q10 Registration Form Validation</title>
+<style>*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#f4f6fb;color:#222}
+header,main,section,footer{margin-bottom:16px}h1{color:#2b4a9b}button{padding:8px 14px;margin:4px 4px 4px 0;border:0;border-radius:6px;background:#2b4a9b;color:#fff;cursor:pointer}
+button:hover{background:#1e3573}input{padding:8px;border:2px solid #ccc;border-radius:6px}ul{list-style:none;padding:0}
+.card{background:#fff;padding:14px;margin:8px 0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+label{display:block;margin-top:10px;font-weight:bold}form input{width:100%}.err{color:#c0392b;font-size:.85rem;min-height:1em}#success{display:none;background:#b7e4c7;padding:12px;border-radius:8px;margin-top:12px}</style>
+</head>
+<body>
+<header><h1>Register</h1></header>
+<main><form id="regForm" class="card" novalidate>
+<label for="name">Name</label><input type="text" id="name"><div class="err" id="nameErr"></div>
+<label for="email">Email</label><input type="email" id="email"><div class="err" id="emailErr"></div>
+<label for="password">Password</label><input type="password" id="password"><div class="err" id="passErr"></div>
+<button type="submit">Register</button>
+<div id="success">✔ Registration successful!</div>
+</form>
+<small>Already-registered emails (demo): admin@test.com, user@test.com, khush@test.com</small></main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q10_registration_form_validation.js"></script>
+</body>
+</html>

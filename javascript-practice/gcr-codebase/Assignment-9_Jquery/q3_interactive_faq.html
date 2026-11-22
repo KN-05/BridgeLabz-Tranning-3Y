@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q3 Interactive FAQ</title>
+<style>*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#f4f6fb;color:#222}
+header,main,section,footer{margin-bottom:16px}h1{color:#2b4a9b}button{padding:8px 14px;margin:4px 4px 4px 0;border:0;border-radius:6px;background:#2b4a9b;color:#fff;cursor:pointer}
+button:hover{background:#1e3573}input{padding:8px;border:2px solid #ccc;border-radius:6px}ul{list-style:none;padding:0}
+.card{background:#fff;padding:14px;margin:8px 0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.question{cursor:pointer;margin:0;padding:8px;border-radius:6px;user-select:none}.answer{display:none;padding:8px}.faq.focused .question{background:#ffe08a}</style>
+</head>
+<body>
+<header><h1>FAQ</h1><p>Click a question. Double-click any question to collapse all.</p></header>
+<main><ul id="faqList">
+<li class="card faq"><h3 class="question">What is jQuery?</h3><div class="answer"><p>jQuery is a fast, lightweight JavaScript library.</p><input type="text" placeholder="Your comment..."></div></li>
+<li class="card faq"><h3 class="question">How do I include jQuery?</h3><div class="answer"><p>Use a CDN script tag or download the file.</p><input type="text" placeholder="Your comment..."></div></li>
+<li class="card faq"><h3 class="question">What is the $ symbol?</h3><div class="answer"><p>It is an alias for the jQuery function.</p><input type="text" placeholder="Your comment..."></div></li>
+<li class="card faq"><h3 class="question">Can I chain methods?</h3><div class="answer"><p>Yes, e.g. $('p').hide().fadeIn().</p><input type="text" placeholder="Your comment..."></div></li>
+<li class="card faq"><h3 class="question">Is jQuery still used?</h3><div class="answer"><p>Yes, many legacy and production sites use it.</p><input type="text" placeholder="Your comment..."></div></li>
+</ul></main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q3_interactive_faq.js"></script>
+</body>
+</html>

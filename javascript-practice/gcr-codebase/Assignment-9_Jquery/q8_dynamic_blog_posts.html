@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q8 Dynamic Blog Posts</title>
+<style>*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#f4f6fb;color:#222}
+header,main,section,footer{margin-bottom:16px}h1{color:#2b4a9b}button{padding:8px 14px;margin:4px 4px 4px 0;border:0;border-radius:6px;background:#2b4a9b;color:#fff;cursor:pointer}
+button:hover{background:#1e3573}input{padding:8px;border:2px solid #ccc;border-radius:6px}ul{list-style:none;padding:0}
+.card{background:#fff;padding:14px;margin:8px 0;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.post{position:relative}.post.match{background:#fff3b0}.tag{display:inline-block;background:#2b4a9b;color:#fff;padding:2px 8px;border-radius:10px;font-size:.75rem;margin:2px}.tag.before{background:#e63946}.featured{border:2px solid gold}</style>
+</head>
+<body>
+<header><h1>Blog Admin Panel</h1></header>
+<section>
+<button id="addPost">Add New Post</button><button id="prependPost">Prepend Featured Post</button><button id="removePost">Remove Last Post</button><button id="addTag">Add Tags to Posts</button>
+<br><input id="keyword" placeholder="Highlight keyword..."><button id="hlBtn">Highlight</button>
+</section>
+<main id="posts">
+<article class="card post"><h3>Intro to jQuery</h3><p>jQuery simplifies DOM manipulation.</p></article>
+<article class="card post"><h3>CSS Grid Guide</h3><p>Build layouts easily with grid.</p></article>
+<article class="card post"><h3>JavaScript Tips</h3><p>Write cleaner JavaScript code.</p></article>
+<article class="card post"><h3>Web Performance</h3><p>Speed up your website.</p></article>
+<article class="card post"><h3>Responsive Design</h3><p>Make pages work on every device.</p></article>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="q8_dynamic_blog_posts.js"></script>
+</body>
+</html>
