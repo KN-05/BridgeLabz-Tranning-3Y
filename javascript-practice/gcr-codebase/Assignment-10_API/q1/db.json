@@ -1,0 +1,9 @@
+{
+  "products": [
+    { "id": 1, "name": "Laptop", "price": 55000, "image": "https://picsum.photos/seed/laptop/80/80" },
+    { "id": 2, "name": "Smartphone", "price": 20000, "image": "https://picsum.photos/seed/phone/80/80" },
+    { "id": 3, "name": "Headphones", "price": 2500, "image": "https://picsum.photos/seed/headphones/80/80" },
+    { "id": 4, "name": "Smart Watch", "price": 4500, "image": "https://picsum.photos/seed/watch/80/80" },
+    { "id": 5, "name": "Keyboard", "price": 1200, "image": "https://picsum.photos/seed/keyboard/80/80" }
+  ]
+}

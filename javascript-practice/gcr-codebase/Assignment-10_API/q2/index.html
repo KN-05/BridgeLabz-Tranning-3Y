@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Dashboard</title>
+  <style>
+    body { font-family: Arial; max-width: 500px; margin: 30px auto; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #ddd; }
+    .active { color: green; font-weight: bold; }
+    .inactive { color: red; font-weight: bold; }
+    #error { color: white; background: crimson; padding: 8px; display: none; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Employees</h2>
+  <div id="error"></div>
+  <div id="list"></div>
+
+  <script>
+    const url = "http://localhost:3002/employees";
+
+    function loadEmployees() {
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", url);
+      xhr.onload = function () {
+        const employees = JSON.parse(xhr.responseText);
+        const list = document.getElementById("list");
+        list.innerHTML = "";
+
+        employees.forEach(function (emp) {
+          const row = document.createElement("div");
+          row.className = "row";
+          row.innerHTML = `
+            <span>${emp.name}</span>
+            <span id="status-${emp.id}" class="${emp.status}">${emp.status}</span>
+            <input type="checkbox" id="toggle-${emp.id}" ${emp.status === "active" ? "checked" : ""}>
+          `;
+          list.appendChild(row);
+
+          document.getElementById("toggle-" + emp.id).addEventListener("change", function () {
+            toggleStatus(emp.id, this);
+          });
+        });
+      };
+      xhr.send();
+    }
+
+    function showStatus(id, status) {
+      const label = document.getElementById("status-" + id);
+      label.textContent = status;
+      label.className = status;
+    }
+
+    function toggleStatus(id, checkbox) {
+      const newStatus = checkbox.checked ? "active" : "inactive";
+      const oldStatus = checkbox.checked ? "inactive" : "active";
+      const errorBox = document.getElementById("error");
+      errorBox.style.display = "none";
+
+      showStatus(id, newStatus);
+
+      function revert() {
+        checkbox.checked = (oldStatus === "active");
+        showStatus(id, oldStatus);
+        errorBox.textContent = "Could not update status. Please try again.";
+        errorBox.style.display = "block";
+      }
+
+      const xhr = new XMLHttpRequest();
+      xhr.open("PATCH", url + "/" + id);
+      xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.onload = function () {
+        if (xhr.status < 200 || xhr.status >= 300) revert();
+      };
+      xhr.onerror = revert;
+      xhr.send(JSON.stringify({ status: newStatus }));
+    }
+
+    loadEmployees();
+  </script>
+</body>
+</html>

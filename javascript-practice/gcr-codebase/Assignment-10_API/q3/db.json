@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    { "id": 1, "title": "Buy groceries", "priority": "low", "completed": false },
+    { "id": 2, "title": "Finish assignment", "priority": "high", "completed": false },
+    { "id": 3, "title": "Call the bank", "priority": "medium", "completed": true },
+    { "id": 4, "title": "Clean the room", "priority": "low", "completed": true },
+    { "id": 5, "title": "Prepare for exam", "priority": "high", "completed": false }
+  ]
+}

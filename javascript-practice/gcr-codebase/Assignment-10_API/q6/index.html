@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Registration</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.8/dist/axios.min.js"></script>
+  <style>
+    body { font-family: Arial; max-width: 350px; margin: 30px auto; }
+    input { width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; }
+    button { padding: 10px 20px; }
+    #message { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Register</h2>
+  <input type="text" id="name" placeholder="Name">
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <button id="submit">Register</button>
+  <p id="message"></p>
+
+  <script>
+    const url = "http://localhost:3006/users";
+    const message = document.getElementById("message");
+
+    document.getElementById("submit").addEventListener("click", function () {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!name || !email || !password) {
+        message.style.color = "red";
+        message.textContent = "Please fill all fields.";
+        return;
+      }
+
+      axios.get(url + "?email=" + email)
+        .then(function (res) {
+          if (res.data.length > 0) {
+            message.style.color = "red";
+            message.textContent = "Email already registered.";
+            return;
+          }
+
+          return axios.post(url, { name: name, email: email, password: password })
+            .then(function () {
+              message.style.color = "green";
+              message.textContent = "Registration successful!";
+            });
+        })
+        .catch(function () {
+          message.style.color = "red";
+          message.textContent = "Something went wrong.";
+        });
+    });
+  </script>
+</body>
+</html>

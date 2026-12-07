@@ -1,0 +1,24 @@
+{
+  "users": [
+    { "id": 1, "name": "Amit" },
+    { "id": 2, "name": "Priya" },
+    { "id": 3, "name": "Rahul" },
+    { "id": 4, "name": "Neha" },
+    { "id": 5, "name": "Karan" }
+  ],
+  "orders": [
+    { "id": 1, "item": "Laptop", "userId": 1 },
+    { "id": 2, "item": "Phone", "userId": 2 },
+    { "id": 3, "item": "Watch", "userId": 3 },
+    { "id": 4, "item": "Keyboard", "userId": 1 },
+    { "id": 5, "item": "Headphones", "userId": 4 },
+    { "id": 6, "item": "Mouse", "userId": 5 }
+  ],
+  "products": [
+    { "id": 1, "name": "Laptop", "price": 55000 },
+    { "id": 2, "name": "Phone", "price": 20000 },
+    { "id": 3, "name": "Watch", "price": 4500 },
+    { "id": 4, "name": "Keyboard", "price": 1200 },
+    { "id": 5, "name": "Mouse", "price": 600 }
+  ]
+}

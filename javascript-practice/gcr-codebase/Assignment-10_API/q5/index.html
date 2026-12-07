@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>College Timetable</title>
+  <style>
+    body { font-family: Arial; max-width: 500px; margin: 30px auto; }
+    select { padding: 8px; margin-bottom: 15px; }
+    .class-box { border: 1px solid #ccc; border-radius: 6px; padding: 10px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h2>Timetable</h2>
+  <select id="day">
+    <option value="">-- Select Day --</option>
+    <option>Monday</option>
+    <option>Tuesday</option>
+    <option>Wednesday</option>
+    <option>Thursday</option>
+    <option>Friday</option>
+    <option>Saturday</option>
+  </select>
+  <div id="output"></div>
+
+  <script>
+    document.getElementById("day").addEventListener("change", function () {
+      const day = this.value;
+      const output = document.getElementById("output");
+
+      if (day === "") {
+        output.innerHTML = "";
+        return;
+      }
+
+      fetch("http://localhost:3005/timetable?day=" + day)
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (classes) {
+          if (classes.length === 0) {
+            output.innerHTML = "<p>No classes today.</p>";
+            return;
+          }
+
+          output.innerHTML = "";
+          classes.forEach(function (c) {
+            output.innerHTML += `
+              <div class="class-box">
+                <b>${c.subject}</b><br>
+                Faculty: ${c.faculty}<br>
+                Time: ${c.time}
+              </div>`;
+          });
+        })
+        .catch(function () {
+          output.innerHTML = "<p>Could not load timetable.</p>";
+        });
+    });
+  </script>
+</body>
+</html>

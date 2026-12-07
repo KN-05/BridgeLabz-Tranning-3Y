@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: 30px auto; }
+    .cards { display: flex; gap: 15px; }
+    .card { flex: 1; padding: 20px; border: 1px solid #ccc; border-radius: 8px; text-align: center; }
+    .card h1 { margin: 10px 0 0; }
+    .skeleton { background: #e0e0e0; color: transparent; border-radius: 6px; animation: pulse 1s infinite alternate; }
+    @keyframes pulse { from { opacity: 0.4; } to { opacity: 1; } }
+    #warning { background: #fff3cd; color: #856404; padding: 10px; margin-bottom: 15px; display: none; }
+  </style>
+</head>
+<body>
+  <h2>Dashboard</h2>
+  <div id="warning">Some data could not be loaded.</div>
+  <div class="cards">
+    <div class="card"><p>Total Users</p><h1 id="users" class="skeleton">00</h1></div>
+    <div class="card"><p>Total Orders</p><h1 id="orders" class="skeleton">00</h1></div>
+    <div class="card"><p>Total Products</p><h1 id="products" class="skeleton">00</h1></div>
+  </div>
+
+  <script>
+    const base = "http://localhost:3004";
+
+    function getCount(endpoint) {
+      return fetch(base + endpoint)
+        .then(function (res) {
+          if (!res.ok) throw new Error("Failed");
+          return res.json();
+        })
+        .then(function (data) {
+          return data.length;
+        })
+        .catch(function () {
+          return null;
+        });
+    }
+
+    function show(id, value) {
+      const el = document.getElementById(id);
+      el.classList.remove("skeleton");
+      el.textContent = value === null ? "--" : value;
+    }
+
+    Promise.all([getCount("/users"), getCount("/orders"), getCount("/products")])
+      .then(function (results) {
+        show("users", results[0]);
+        show("orders", results[1]);
+        show("products", results[2]);
+
+        if (results.includes(null)) {
+          document.getElementById("warning").style.display = "block";
+        }
+      });
+  </script>
+</body>
+</html>
